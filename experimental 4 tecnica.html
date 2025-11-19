@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor </title>
+    <style>
+body{
+display: flex;
+justify-content: center;
+align-items: center;
+background: #9ec2e1
+}
+
+p,ul,li{
+margin: 3px 10px;
+}
+
+#decoracion{
+    background-color: #edddd4;
+    padding: 0px 15px 15px 15px;
+    margin: 30px;
+    border-radius: 20px;
+    width: 900px;
+    box-shadow: 3px 5px 10px rgb(32, 47, 96);
+}
+
+#instrucciones{
+background-color: #ffb7af;
+padding: 1px 5px 1px 5px;
+margin-top: 10px;
+border-top-left-radius: 20px;
+border-top-right-radius: 20px;
+
+}
+
+.container {
+    background-color: #ffb7af ;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.prueba {
+    width: 100%;
+    max-width: 1500px;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+.toolbar {
+    background-color: #e9e9e9;
+    padding: 8px;
+    display: flex;
+    gap: 5px;
+    border-bottom: 1px solid #ccc;
+}
+
+.tool-btn {
+    padding: 5px 10px;
+    border: 1px solid #bbb;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.tool-btn:hover {
+    background-color: #e0e0e0;
+}
+
+#text-input {
+    width: calc(100% - 20px);
+    height: 300px;
+    padding: 10px;
+    border: none;
+    resize: none;
+    font-size: 16px;
+    line-height: 1.5;
+    outline: none;
+}
+
+
+.stats-bar {
+    background-color: #343a40; 
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 14px;
+    border-top: 1px solid #1c1f23;
+}
+
+.stat-item {
+    padding: 0 5px;
+}
+    </style>
+</head>
+<body>
+    <div id="decoracion">
+        <div id="instrucciones">
+        <h1>Guía Práctica Experimental N.° 4 </h1>
+        <h3>Objetivo general </h3> 
+        <ul>
+            <li>Implementar funciones básicas para procesar un texto sin utilizar librerías o funciones predefinidas avanzadas.</li>
+            <li>Reforzar el manejo de cadenas, ciclos y condicionales. </li>
+            <li>Simular un caso práctico de una pantalla de entrada de texto (textarea) donde el usuario escribe y el programa analiza. </li>
+        </ul>
+        <h3>Introducción</h3> 
+        <p>
+            En la vida real, aplicaciones como editores de texto (Word, Google Docs) cuentan con 
+            herramientas para analizar contenido: número de palabras, caracteres, párrafos, etc. 
+            En esta práctica, se plantea un caso de estudio donde los estudiantes deberán programar 
+            desde cero esas funcionalidades, usando únicamente:
+        </p>
+        <ul>
+            <li>length (para conocer el tamaño de la cadena). </li>
+            <li>push (para acumular elementos en arreglos). </li>
+        </ul>
+        <p>
+            No se permite usar funciones avanzadas del lenguaje como split, reverse, replace, etc. 
+        </p>
+        <h2>Caso de Estudio: Análisis de Texto en un Editor simple</h2>
+    </div>
+    <div class="container">
+        
+        <div class="prueba">
+            <div class="toolbar">
+            <button class="tool-btn" onclick="wrapText('b', 'big')">N</button>
+            <button class="tool-btn" onclick="wrapText('s', 's')">C</button>
+            <button class="tool-btn" onclick="wrapText('i', 'i')">S</button>
+            <button class="tool-btn" onclick="fontSize('increase')">A+</button>
+            <button class="tool-btn" onclick="fontSize('decrease')">A-</button>
+            <button class="tool-btn" onclick="copyText()">Copiar</button>
+        </div>
+       
+        <textarea id="text-input" placeholder="Escribe tu texto aquí..." oninput="updateStats()"></textarea>
+
+        <div class="stats-bar">
+            <div class="stat-item">Caracteres: <span id="char-count">0</span></div>
+            <div class="stat-item">Palabras: <span id="word-count">0</span></div>
+            <div class="stat-item">Vocales: <span id="vowel-count">0</span></div>
+            <div class="stat-item">Consonantes: <span id="consonant-count">0</span></div>
+            <div class="stat-item">Signos: <span id="sign-count">0</span></div>
+            <div class="stat-item">digito: <span id="digito-count">0</span></div>
+        </div>
+        <div>
+            <div class="stat-item">palabras con mayuscula inicial: <span id="mayus-count">0</span></div>
+            <div class="stat-item">palabras con minuscula inicial: <span id="minus-count">0</span></div>
+            <div class="stat-item">parrafo invertirdo: <span id="invertir-count">0</span></div>
+        </div>
+        <div>
+            <input type="text" id="buscartexto" placeholder="ingrese el texto que desea buscar..."><button type="button" id="responder">Buscar...</button>
+            <div class="stat-item" id="buscarlapalabra"></div>
+            <div class="stat-item" id="buscarpares"></div>
+            <div class="stat-item" id="buscarimpares"></div>
+            <input type="text" id="buscarletra" placeholder="ingrese la letra que desea buscar..."><button type="button" id="responder2">Buscar...</button>
+            <div class="stat-item" id="buscarlaletra"></div>
+            <input type="text" id="fragmento" placeholder="ingrese el fragmento que desee colocar..."><button type="button" id="responder3">Buscar...</button>
+            <div class="stat-item" id="agregar"></div>
+        </div>
+        </div>
+    </div>
+    </div>
+    
+</body>
+<script>
+const textArea = document.getElementById('text-input');
+const charCount = document.getElementById('char-count');
+const wordCount = document.getElementById('word-count');
+const vowelCount = document.getElementById('vowel-count');
+const consonantCount = document.getElementById('consonant-count');
+const signCount = document.getElementById('sign-count');
+const digitoCount = document.getElementById('digito-count');
+const mayuscount = document.getElementById('mayus-count')
+const minuscount = document.getElementById('minus-count')
+const invertir = document.getElementById('invertir-count')
+
+
+function updateStats() {
+    const texto = textArea.value;
+    charCount.textContent = texto.length;
+
+    function contarpalabras(){
+        let palabra ="", contar=0
+        for(let i=0; i< texto.length;i++){
+            if(texto[i] !== " "){
+                palabra = palabra + texto[i]
+            }else{
+                if(palabra !== ""){
+                    contar++
+                    palabra = ""
+                }
+            }
+        }
+        
+        if (palabra !== "") {
+        contar++;
+        }
+        wordCount.textContent = contar
+    }
+
+
+    function contarsignos(){
+        let contar = 0
+        for(let i=0; i<texto.length; i++){
+            letrasminus = (texto[i] >= "a" && texto[i] <= "z")
+            letrasmayus = (texto[i] >= "A" && texto[i] <= "Z")
+            numeros = (texto[i] >= "0" && texto[i] <= "9")
+
+            if(!letrasminus && !letrasmayus && !numeros && texto[i] !== " "){
+                contar++
+            }
+        }
+        signCount.textContent = contar
+    }
+
+    function contarvocales(){
+        let contarvocal = 0, contarconsonante=0
+        for(let i=0;i<texto.length;i++){
+            vocalesminus = (texto[i] === "a" || texto[i] === "e" || texto[i] === "i" || texto[i] === "o" ||texto[i] === "u")
+            vocalesmayus = (texto[i] === "A" || texto[i] === "E" || texto[i] === "I" || texto[i] === "O" ||texto[i] === "U")
+
+            if(vocalesmayus || vocalesminus){
+                contarvocal++
+            }
+        }
+        vowelCount.textContent = contarvocal
+    }
+
+    function consonante(){
+        let contarconso = 0
+        for(let i=0;i<texto.length;i++){
+            vocalesminus = (texto[i] === "a" || texto[i] === "e" || texto[i] === "i" || texto[i] === "o" ||texto[i] === "u")
+            vocalesmayus = (texto[i] === "A" || texto[i] === "E" || texto[i] === "I" || texto[i] === "O" ||texto[i] === "U")
+            
+            letrasminus = (texto[i] >= "a" && texto[i] <= "z")
+            letrasmayus = (texto[i] >= "A" && texto[i] <= "Z")
+
+            if(letrasmayus || letrasminus){
+                if(!vocalesmayus && !vocalesminus){
+                    contarconso++
+                }
+            }
+        }
+        consonantCount.textContent = contarconso
+    }
+
+    function contardijitos(){
+        let contar = 0
+        for(let i=0;i<texto.length;i++){
+            if(texto[i] >= "0" && texto[i] <= "9"){
+                contar++
+            }
+        }
+        digitoCount.textContent = contar
+    }
+//============================================================================================================================
+function mayuspalabra(){
+    let palabra ="", cuenta=0
+        for(let i=0; i< texto.length;i++){
+            if(texto[i] !== " "){
+                palabra = palabra + texto[i]
+            }else{
+                for (c=0; c < palabra.length ; c++){
+                    mayus= palabra[c]
+                    if ( mayus === mayus.toUpperCase() && mayus.toLowerCase() !== mayus.toUpperCase()){
+                        cuenta++
+                    }
+                }
+                if(palabra !== ""){
+                    palabra = ""
+                }
+            }
+        }
+    mayuscount.textContent = cuenta
+}
+
+function minuspalabra(){
+        let palabra ="", cuenta=0
+        for(let i=0; i< texto.length;i++){
+            if(texto[i] !== " "){
+                palabra = palabra + texto[i]
+            }else{
+                for (c=0; c < palabra.length ; c++){
+                    mayus= palabra[0]
+                    if ( mayus === mayus.toLowerCase() && mayus.toUpperCase() !== mayus.toLowerCase()){
+                        cuenta ++
+                        break
+                    }
+                }
+                if(palabra !== ""){
+                    palabra = ""
+                }
+            }
+        }
+    minuscount.textContent = cuenta
+}
+
+function invertirparrafo(){
+    invertido="" 
+    for (i= texto.length-1 ;i>= 0 ; i --){
+      invertido = invertido + texto[i]
+       }
+    invertir.textContent = invertido
+}
+
+invertirparrafo()
+minuspalabra()
+mayuspalabra()
+//===============================================================================
+    document.getElementById('responder').addEventListener('click',function(){
+        
+    const palabra = document.getElementById('buscartexto').value
+    const resultado = document.getElementById('buscarlapalabra')
+    
+        let existe = false;
+        let temp = "";
+        for (let i = 0; i < texto.length; i++) {
+            let c = texto[i];
+            if (c !== " ") {
+                temp = temp + c;
+            } else {
+                if (temp === palabra) {
+                    existe = true;
+                }
+                temp = "";
+            }
+        }
+        if (temp === palabra) {
+            existe = true;
+        }
+        if (existe === true) {
+            resultado.textContent= "La palabra '" + palabra + "' sí se encuentra en el texto.";
+        } else {
+            resultado.textContent= "La palabra '" + palabra + "' no se encuentra en el texto.";
+        }
+    })
+
+    document.getElementById('responder2').addEventListener('click',function(){
+        const letra = document.getElementById('buscarletra').value
+        const resultado = document.getElementById('buscarlaletra')
+
+        let contador = 0;
+        for (let i = 0; i < texto.length; i++) {
+            if (texto[i] === letra) {
+                contador++;
+            }
+        }
+        resultado.textContent = "El carácter '" + letra + "' aparece " + contador + " veces.";
+    })
+
+    document.getElementById('responder').addEventListener('click',function(){
+        const texto = document.getElementById('buscartexto').value
+        const pares = document.getElementById('buscarpares')
+        let contador = 0;
+        for (let i = 0; i < texto.length; i++) {
+            if (i % 2 === 0) {
+                contador++;
+                console.log(texto[i])
+            }
+        }
+        pares.textContent = "Caracteres en posiciones pares: " + contador;
+    })
+
+    document.getElementById('responder').addEventListener('click',function(){
+        const texto = document.getElementById('buscartexto').value
+        const impares = document.getElementById('buscarimpares')
+        let contador = 0;
+        for (let i = 0; i < texto.length; i++) {
+            if (i % 2 !== 0) {
+                contador++;
+                console.log(texto[i])
+            }
+        }
+        impares.textContent = "Caracteres en posiciones impares: " + contador;
+    })
+
+    document.getElementById('responder3').addEventListener('click',function(){
+
+        const fragmento = document.getElementById('fragmento').value
+        const colocar = document.getElementById('agregar')
+
+        let alInicio = fragmento + " " + texto;
+        let alFinal = texto + " " + fragmento;
+    
+        colocar.innerHTML = "Al inicio: "+alInicio+"<br>Al final: "+alFinal
+    })
+
+    contardijitos()
+    consonante()
+    contarvocales()
+    contarsignos()
+    contarpalabras()
+
+}
+
+
+// Inicializar las estadísticas al cargar
+updateStats();
+</script>
+</html>
